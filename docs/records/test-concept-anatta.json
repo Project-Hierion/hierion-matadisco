@@ -4,9 +4,9 @@
   "publishedAt": "2026-07-31",
   "tags": ["cadmies", "anatta", "not-self", "buddhism", "philosophy", "consciousness", "spirituality", "physics"],
   "preview": {
-    "mimeType": "text/html",
-    "url": "https://project-hierion.org/#anatta-not-self"
-  },
+  "mimeType": "image/png",
+  "url": "https://raw.githubusercontent.com/Project-Hierion/Hierion-CADMIES/refs/heads/main/docs/favicon.png"
+},
   "cadmies": {
     "$type": "org.project-hierion.cadmies",
     "conceptName": "Anatta Not Self",
