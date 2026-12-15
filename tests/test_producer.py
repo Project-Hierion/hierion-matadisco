@@ -120,3 +120,34 @@ class TestDelay:
     def test_spread_is_monotonic(self, producer):
         delays = [producer.calculate_delay(i, 10) for i in range(10)]
         assert delays == sorted(delays)
+
+
+class TestProvenanceLaws:
+    """The provenance ledger and mutation safety rails."""
+
+    def test_append_ledger_requires_reason(self, tmp_path, monkeypatch):
+        ledger = tmp_path / "ledger.jsonl"
+        monkeypatch.setattr("matadisco_producer.LEDGER_PATH", str(ledger))
+        from matadisco_producer import append_ledger
+        assert not append_ledger("delete", "rkey1", reason=None)
+        assert not append_ledger("delete", "rkey1", reason="   ")
+        assert not ledger.exists()
+
+    def test_append_ledger_writes_valid_entry(self, tmp_path, monkeypatch):
+        ledger = tmp_path / "ledger.jsonl"
+        monkeypatch.setattr("matadisco_producer.LEDGER_PATH", str(ledger))
+        from matadisco_producer import append_ledger
+        ok = append_ledger("edit", "rkey1", "test reason", before={"a": 1}, after={"a": 2})
+        assert ok and ledger.exists()
+        import json
+        entry = json.loads(ledger.read_text().strip())
+        assert entry["action"] == "edit"
+        assert entry["reason"] == "test reason"
+        assert entry["before"] == {"a": 1} and entry["after"] == {"a": 2}
+        assert entry["timestamp"].endswith("Z")
+
+    def test_edit_record_dry_run_no_network(self, producer, capsys):
+        rec = {chr(36)+"type": "cx.vmx.matadisco", "resource": "https://x.example", "publishedAt": "2026-01-01"}
+        assert producer.edit_record("fakeRkey", rec)
+        out = capsys.readouterr().out
+        assert "resource" in out

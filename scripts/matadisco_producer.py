@@ -16,7 +16,7 @@ import json
 import time
 import argparse
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional, Any
 
@@ -25,6 +25,50 @@ from dotenv import load_dotenv
 
 # Load environment variables
 load_dotenv()
+
+# Provenance ledger (append-only, committed to git)
+LEDGER_PATH = os.getenv("MATADISCO_LEDGER_PATH", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "provenance", "ledger.jsonl"))
+
+
+def get_existing_record(producer, rkey):
+    """Fetch the live record for a repo+rkey. Returns the record dict or None.
+
+    FETCH-BEFORE-MUTATE LAW: every edit/delete MUST call this first so the
+    ledger records the true before-state and dead rkeys fail loudly instead
+    of silently no-opping (lesson of 2026-12-15)."""
+    response = requests.get(
+        f"{producer.pds_url}/xrpc/com.atproto.repo.getRecord",
+        params={"collection": COLLECTION, "repo": producer.did, "rkey": rkey},
+        headers={"Authorization": f"Bearer {producer.access_token}"} if producer.access_token else {}
+    )
+    if response.status_code == 200:
+        return response.json()
+    logger.info(f"No existing record at cx.vmx.matadisco/{rkey} (HTTP {response.status_code})")
+    return None
+
+
+def append_ledger(action, rkey, reason, before=None, after=None, result_uri=None):
+    """Append one mutation entry to the provenance ledger. Fails hard on missing reason."""
+    if not reason or not str(reason).strip():
+        logger.error("Provenance law: --reason is REQUIRED for every mutation. Refusing.")
+        return False
+    entry = {
+        "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+        "actor": "hierion-matadisco producer",
+        "action": action,
+        "collection": COLLECTION,
+        "repo_did": os.getenv("MATADISCO_HANDLE", ""),
+        "rkey": rkey,
+        "reason": str(reason).strip(),
+        "before": before,
+        "after": after,
+        "result_uri": result_uri,
+    }
+    os.makedirs(os.path.dirname(LEDGER_PATH), exist_ok=True)
+    with open(LEDGER_PATH, "a") as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    logger.info(f"Ledger entry appended: {action} cx.vmx.matadisco/{rkey}")
+    return True
 
 # Configuration
 PDS_URL = os.getenv("MATADISCO_PDS_URL", "https://bsky.social")
@@ -232,6 +276,60 @@ class MatadiscoProducer:
                 logger.error(f"Response: {e.response.text}")
             return False
 
+    def edit_record(self, rkey: str, record: Dict[str, Any]) -> bool:
+        """Update an existing record in place via putRecord."""
+        if self.dry_run:
+            logger.info(f"DRY RUN: Would update cx.vmx.matadisco/{rkey}")
+            print(json.dumps(record, indent=2))
+            return True
+
+        if not self.access_token:
+            logger.error("Not authenticated. Call authenticate() first.")
+            return False
+
+        if not self.validate_record(record):
+            return False
+
+        try:
+            logger.info(f"Updating record cx.vmx.matadisco/{rkey}...")
+            response = requests.post(
+                f"{self.pds_url}/xrpc/com.atproto.repo.putRecord",
+                json={
+                    "collection": COLLECTION,
+                    "repo": self.did,
+                    "rkey": rkey,
+                    "record": record
+                },
+                headers={
+                    "Authorization": f"Bearer {self.access_token}",
+                    "Content-Type": "application/json"
+                }
+            )
+
+            if response.status_code == 429:
+                reset = response.headers.get("ratelimit-reset")
+                reset_time = int(reset) if reset else time.time() + 60
+                wait_seconds = max(reset_time - time.time(), 1)
+                logger.warning(f"Rate limit hit. Waiting {wait_seconds:.1f}s...")
+                time.sleep(wait_seconds)
+                return self.edit_record(rkey, record)
+
+            if response.status_code != 200:
+                logger.error(f"Server response: {response.status_code} {response.text}")
+                return False
+
+            data = response.json()
+            logger.info(f"Record updated successfully: {data.get(chr(117)+chr(114)+chr(105), chr(63))} (cid: {data.get(chr(99)+chr(105)+chr(100), chr(63))})")
+            return True
+
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Failed to update: {e}")
+            return False
+
+    def fetch_record(self, rkey: str) -> Optional[Dict[str, Any]]:
+        """Fetch a live record from this repo by rkey (uses instance credentials)."""
+        return get_existing_record(self, rkey)
+
     def delete_record(self, rkey: str) -> bool:
         """Delete a single record from the PDS by record key."""
         if self.dry_run:
@@ -318,6 +416,8 @@ def main():
     parser.add_argument("--spread", action="store_true", help="Spread publishing over time to respect rate limits")
     parser.add_argument("--delete", action="store_true", help="Delete a record by rkey from the PDS (irreversible)")
     parser.add_argument("--rkey", help="Record key of the record to delete")
+    parser.add_argument("--edit", action="store_true", help="Update an existing record by rkey via putRecord (requires --rkey, --file, --reason)")
+    parser.add_argument("--reason", help="Human-readable reason for the mutation (REQUIRED for --edit and --delete; recorded in the provenance ledger)")
 
     args = parser.parse_args()
 
@@ -325,10 +425,17 @@ def main():
         parser.print_help()
         sys.exit(1)
 
-    # Delete mode (requires credentials, irreversible) — routed before record loading
-    if args.delete:
+    # Mutation modes (edit/delete): credentials + mandatory provenance reason
+    if args.edit or args.delete:
         if not args.rkey:
-            logger.error("Please specify --rkey for deletion")
+            logger.error("Please specify --rkey")
+            sys.exit(1)
+        if not (args.edit and args.file):
+            if args.edit:
+                logger.error("Edit mode requires --file with the updated record")
+                sys.exit(1)
+        if not args.reason or not args.reason.strip():
+            logger.error("Provenance law: --reason is REQUIRED. Mutations are never anonymous.")
             sys.exit(1)
         if not HANDLE or not APP_PASSWORD:
             logger.error("Missing credentials. Set MATADISCO_HANDLE and MATADISCO_APP_PASSWORD in .env")
@@ -336,9 +443,29 @@ def main():
         producer = MatadiscoProducer(PDS_URL, HANDLE, APP_PASSWORD, dry_run=args.dry_run)
         if not args.dry_run and not producer.authenticate():
             sys.exit(1)
-        ok = producer.delete_record(args.rkey)
-        logger.info(f"Deletion outcome: {ok} for cx.vmx.matadisco/{args.rkey}")
-        sys.exit(0 if ok else 1)
+
+        # FETCH-BEFORE-MUTATE: snapshot the live before-state (also proves the rkey exists)
+        before_state = producer.fetch_record(args.rkey)
+        if before_state is None and not args.dry_run:
+            logger.error(f"ABORT: no live record at cx.vmx.matadisco/{args.rkey} on this repo. Nothing to mutate. (Check with listRecords; refusing to act blind.)")
+            sys.exit(1)
+
+        if args.edit:
+            record = load_record(args.file)
+            if record is None:
+                sys.exit(1)
+            ok = producer.edit_record(args.rkey, record)
+            if ok and not args.dry_run:
+                append_ledger("edit", args.rkey, args.reason, before=before_state.get("value") if before_state else None, after=record, result_uri=f"at://{producer.did}/{COLLECTION}/{args.rkey}")
+            logger.info(f"Edit outcome: {ok} for cx.vmx.matadisco/{args.rkey}")
+            sys.exit(0 if ok else 1)
+
+        if args.delete:
+            ok = producer.delete_record(args.rkey)
+            if ok and not args.dry_run:
+                append_ledger("delete", args.rkey, args.reason, before=before_state.get("value") if before_state else None, result_uri=f"at://{producer.did}/{COLLECTION}/{args.rkey}")
+            logger.info(f"Deletion outcome: {ok} for cx.vmx.matadisco/{args.rkey}")
+            sys.exit(0 if ok else 1)
 
     # Load records
     records = []
