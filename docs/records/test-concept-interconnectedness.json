@@ -8,7 +8,7 @@
     "url": "https://project-hierion.org/#interconnectedness"
   },
   "cadmies": {
-    "$type": "project-hierion.cadmies",
+    "$type": "org.project-hierion.cadmies",
     "conceptName": "Interconnectedness",
     "conceptId": "bafyreigjl3k4z4zgx2vlmilnyac5rrpq4wwjyu6c7t3lhtdv5ig3tr6jby",
     "definition": "The Buddhist concept that all phenomena are interconnected and interdependent, recognizing the web of relationships that bind all existence.",

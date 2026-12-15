@@ -37,13 +37,13 @@ Records published to Matadisco require two $type fields:
 
 Top-level $type — Always cx.vmx.matadisco. This identifies the record as a Matadisco record to the network.
 
-Custom $type — Inside your custom key (project-hierion), use your Lexicon ID (project-hierion.llmdatahub). This identifies the structure of your custom data.
+Custom $type — Inside your custom key (project-hierion), use your Lexicon ID (org.project-hierion.llmdatahub). This identifies the structure of your custom data.
 
 Schema Structure
 json
 {
   "project-hierion": {
-    "$type": "project-hierion.llmdatahub",
+    "$type": "org.org.project-hierion.llmdatahub",
     "datasetName": "string",
     "organization": "string",
     "authors": ["string"],
@@ -112,7 +112,7 @@ json
     "url": "https://huggingface.co/datasets/QuixiAI/dolphin"
   },
   "project-hierion": {
-    "$type": "project-hierion.llmdatahub",
+    "$type": "org.org.project-hierion.llmdatahub",
     "datasetName": "dolphin",
     "organization": "QuixiAI",
     "authors": ["Eric Hartford"],

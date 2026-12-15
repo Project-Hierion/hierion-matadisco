@@ -47,8 +47,8 @@ Before publishing, ensure:
    - `project-hierion` for datasets
    - `cadmies` for concepts
 4. Inside your custom key, add a `$type` field with your Lexicon ID:
-   - `project-hierion.llmdatahub` for datasets
-   - `project-hierion.cadmies` for concepts
+   - `org.project-hierion.llmdatahub` for datasets
+   - `org.project-hierion.cadmies` for concepts
 5. Validate against Lexicon schema
 
 ### Step 3: Schema Validation
@@ -113,7 +113,7 @@ json
     "url": "https://huggingface.co/datasets/QuixiAI/dolphin"
   },
   "project-hierion": {
-    "$type": "project-hierion.llmdatahub",
+    "$type": "org.project-hierion.llmdatahub",
     "datasetName": "dolphin",
     "organization": "QuixiAI",
     "authors": ["Eric Hartford"],

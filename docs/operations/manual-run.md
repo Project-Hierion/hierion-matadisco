@@ -26,7 +26,7 @@ python scripts/matadisco_producer.py --validate --file docs/records/test-dolphin
 Example output:
 
 text
-✅ Record validates against Lexicon project-hierion.llmdatahub
+✅ Record validates against Lexicon org.project-hierion.llmdatahub
 Dry Run (Preview Only)
 Preview what would be published without actually sending to ATProto:
 
@@ -38,7 +38,7 @@ text
 🔍 DRY RUN — Record preview:
 
 {
-  "$type": "project-hierion.llmdatahub",
+  "$type": "org.project-hierion.llmdatahub",
   "resource": "https://huggingface.co/datasets/QuixiAI/dolphin",
   "publishedAt": "2023-07-01",
   ...

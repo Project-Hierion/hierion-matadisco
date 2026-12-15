@@ -34,13 +34,13 @@ Records published to Matadisco require two $type fields:
 
 Top-level $type — Always cx.vmx.matadisco. This identifies the record as a Matadisco record to the network.
 
-Custom $type — Inside your custom key (cadmies), use your Lexicon ID (project-hierion.cadmies). This identifies the structure of your custom data.
+Custom $type — Inside your custom key (cadmies), use your Lexicon ID (org.project-hierion.cadmies). This identifies the structure of your custom data.
 
 Schema Structure
 json
 {
   "cadmies": {
-    "$type": "project-hierion.cadmies",
+    "$type": "org.org.project-hierion.cadmies",
     "conceptName": "string",
     "conceptId": "string (CID or UUID)",
     "definition": "string",
@@ -119,7 +119,7 @@ json
     "url": "https://project-hierion.org/#anatta-not-self"
   },
   "cadmies": {
-    "$type": "project-hierion.cadmies",
+    "$type": "org.org.project-hierion.cadmies",
     "conceptName": "Anatta Not Self",
     "conceptId": "bafyreicunstgpwqzev3aqplnsgiyftsgr3jqwpgg2wgqrmthytt4fhsb2m",
     "definition": "The Buddhist concept that there is no permanent, unchanging self or ego; instead, self-identities are dependent on various factors and constantly changing.",

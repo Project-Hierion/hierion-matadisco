@@ -61,7 +61,7 @@ Records are generated from CSW metadata, mapping fields to the `cx.vmx.matadisco
 | Aspect | gdi-de-csw-to-atproto | Our Implementation |
 |--------|----------------------|-------------------|
 | Source data | CSW geospatial metadata | LLMDataHub + CADMIES |
-| Custom Lexicon | Not applicable (uses core schema only) | `project-hierion.llmdatahub` and `project-hierion.cadmies` |
+| Custom Lexicon | Not applicable (uses core schema only) | `org.project-hierion.llmdatahub` and `org.project-hierion.cadmies` |
 | Deployment | GitHub Actions | Manual + future GitHub Actions |
 
 ## Lessons Learned
