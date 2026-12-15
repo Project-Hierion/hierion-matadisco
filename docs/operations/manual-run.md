@@ -63,6 +63,30 @@ Example output:
 python scripts/matadisco_producer.py --publish --dir docs/records/
 ```
 
+### List Records (read-only)
+
+```bash
+python scripts/matadisco_producer.py --list
+```
+
+Shows every live record in the repo for the Matadisco collection, with rkeys and tags. Always run this before any mutation.
+
+### Edit a Record
+
+```bash
+python scripts/matadisco_producer.py --edit --rkey <rkey> --file docs/records/updated.json --reason "explanation"
+```
+
+Updates the record via putRecord. Fetches the live record first (dead rkeys abort); validates the new record; appends a provenance-ledger entry. Add `--dry-run` to preview.
+
+### Delete a Record
+
+```bash
+python scripts/matadisco_producer.py --delete --rkey <rkey> --reason "explanation"
+```
+
+Retracts the record via deleteRecord. Same provenance laws apply: reason required, fetch-before-mutate, ledger entry appended. Add `--dry-run` to preview.
+
 ### Publish with Rate Limit Spreading
 
 ```bash
@@ -116,3 +140,4 @@ python scripts/matadisco_producer.py --publish --file docs/records/test-concept-
 | 2026-08-05 | 1.0 | Initial manual run documentation |
 | 2026-12-15 | 1.1 | Corrected lexicon references; restored code fences; multi-record validation example |
 | 2026-12-15 | 1.2 | Dropped dolphin record (corporate-giant ban); examples now use the anatta concept record |
+| 2026-12-15 | 1.3 | Documented --list, --edit, --delete with the provenance law (mandatory --reason, fetch-before-mutate, append-only ledger) |

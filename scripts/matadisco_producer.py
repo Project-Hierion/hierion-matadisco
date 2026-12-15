@@ -330,6 +330,26 @@ class MatadiscoProducer:
         """Fetch a live record from this repo by rkey (uses instance credentials)."""
         return get_existing_record(self, rkey)
 
+    def list_records(self) -> Optional[List[Dict[str, Any]]]:
+        """List all records in this repo for the Matadisco collection."""
+        records = []
+        cursor = None
+        while True:
+            params = {"collection": COLLECTION, "repo": self.did, "limit": 100}
+            if cursor:
+                params["cursor"] = cursor
+            response = requests.get(
+                f"{self.pds_url}/xrpc/com.atproto.repo.listRecords",
+                params=params
+            )
+            response.raise_for_status()
+            data = response.json()
+            records.extend(data.get("records", []))
+            cursor = data.get("cursor")
+            if not cursor:
+                break
+        return records
+
     def delete_record(self, rkey: str) -> bool:
         """Delete a single record from the PDS by record key."""
         if self.dry_run:
@@ -418,12 +438,29 @@ def main():
     parser.add_argument("--rkey", help="Record key of the record to delete")
     parser.add_argument("--edit", action="store_true", help="Update an existing record by rkey via putRecord (requires --rkey, --file, --reason)")
     parser.add_argument("--reason", help="Human-readable reason for the mutation (REQUIRED for --edit and --delete; recorded in the provenance ledger)")
+    parser.add_argument("--list", action="store_true", help="List all records in the repo for the Matadisco collection (read-only)")
 
     args = parser.parse_args()
 
-    if not args.validate and not args.publish and not args.dry_run and not args.delete:
+    if not args.validate and not args.publish and not args.dry_run and not args.delete and not args.edit and not args.list:
         parser.print_help()
         sys.exit(1)
+
+    # List mode (read-only)
+    if args.list:
+        if not HANDLE or not APP_PASSWORD:
+            logger.error("Missing credentials. Set MATADISCO_HANDLE and MATADISCO_APP_PASSWORD in .env")
+            sys.exit(1)
+        producer = MatadiscoProducer(PDS_URL, HANDLE, APP_PASSWORD, dry_run=False)
+        if not producer.authenticate():
+            sys.exit(1)
+        records = producer.list_records()
+        logger.info(f"{len(records)} record(s) in cx.vmx.matadisco:")
+        for r in records:
+            tags = r.get("value", {}).get("tags", [])
+            uri = r.get("uri")
+            print(uri, "->", tags)
+        sys.exit(0)
 
     # Mutation modes (edit/delete): credentials + mandatory provenance reason
     if args.edit or args.delete:

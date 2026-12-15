@@ -80,11 +80,31 @@ python scripts/matadisco_producer.py --publish --file docs/records/test-concept-
 |--------------|--------|------|--------|-------|
 | 2026-07-31 | dolphin | dataset | Published (RETRACTED 2026-12-15 — corporate-giant ban) | MIT license verified |
 
-## Rollback Procedure
+## Rollback / Mutation Procedure (Provenance Law)
 
-1. Use the ATProto `deleteRecord` operation
-2. Document the removal
-3. Update the publishing log
+All mutations go through the producer, which enforces three laws:
+
+1. **Reason required** — every `--edit`/`--delete` needs `--reason`; the producer refuses anonymous mutations.
+2. **Fetch-before-mutate** — the producer fetches the live record first; wrong or dead rkeys abort loudly. Always `--list` first to confirm the rkey.
+3. **Append-only ledger** — every mutation is appended to `data/provenance/ledger.jsonl` (timestamp, before/after states, reason, result URI) and committed to git.
+
+```bash
+# 1. List records to confirm the rkey
+python scripts/matadisco_producer.py --list
+
+# 2. Dry-run the mutation first
+python scripts/matadisco_producer.py --delete --rkey <rkey> --reason "why" --dry-run
+python scripts/matadisco_producer.py --edit --rkey <rkey> --file docs/records/updated.json --reason "why" --dry-run
+
+# 3. Execute (ledger entry written automatically)
+python scripts/matadisco_producer.py --delete --rkey <rkey> --reason "why"
+python scripts/matadisco_producer.py --edit --rkey <rkey> --file docs/records/updated.json --reason "why"
+
+# 4. Commit the ledger entry
+git add data/provenance/ledger.jsonl && git commit -m "provenance: <action> <rkey>"
+```
+
+The retracted record is marked in the publishing log with its reason.
 
 ## Example Record
 
@@ -124,3 +144,4 @@ python scripts/matadisco_producer.py --publish --file docs/records/test-concept-
 | 2026-08-05 | 1.1 | Added $type field requirements and corrected example |
 | 2026-12-15 | 1.2 | Lexicon IDs normalized to org.project-hierion.*; nested $type clarified; Zulu timestamps in log |
 | 2026-12-15 | 1.3 | Dropped dolphin record and example (corporate-giant ban); example record replaced with a neutral open-hosted dataset; publishing log marks dolphin retracted |
+| 2026-12-15 | 1.4 | Rollback procedure replaced with the provenance-law mutation flow (--list, --edit, --delete with mandatory --reason and ledger) |
