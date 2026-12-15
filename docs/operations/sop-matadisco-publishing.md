@@ -2,11 +2,10 @@
 
 ## Purpose
 
-This document defines the standard operating procedure for publishing records from Project Hierion to the Matadisco decentralized data discovery network (AT Protocol).
+Standard operating procedure for publishing records from Project Hierion to the Matadisco decentralized data discovery network (AT Protocol).
 
 ## Scope
 
-This SOP covers:
 - License auditing of datasets
 - Schema validation
 - Record preparation
@@ -15,94 +14,81 @@ This SOP covers:
 
 ## Prerequisites
 
-Before publishing, ensure:
-
-- [ ] Dataset or concept has been license-audited (see License Audit SOP)
-- [ ] Record schema matches the Lexicon definition
+- [ ] Dataset or concept has been license-audited (see [License Audit SOP](sop-license-audit.md))
+- [ ] Record schema matches the Lexicon definitions in docs/lexicon/
 - [ ] All required fields are populated
-- [ ] `$type` fields are correctly set (top-level and custom key)
-- [ ] Resource URIs use proper format (ipfs:// or https://)
+- [ ] `$type` fields are correctly set (top level: `cx.vmx.matadisco`)
+- [ ] Resource URIs use proper format (`https://` or `ipfs://`)
 - [ ] Attribution is complete and accurate
-- [ ] Environment variables are set (.env file)
+- [ ] Environment variables are set (`.env`)
 
-## Workflow Steps
+## Workflow
 
 ### Step 1: License Audit
 
 1. Verify the dataset has an explicit open license
-2. Confirm license is one of: MIT, Apache 2.0, CC-BY, BSD, GPL
+2. Accept: MIT, Apache 2.0, CC-BY, BSD, GPL
 3. Document in `docs/audit/license-audit.md`
-4. If no license or restrictive license → SKIP (do not publish)
+4. No license or restrictive license → **skip** (do not publish)
 
-### Step 2: Prepare Record
+### Step 2: Prepare the Record
 
-1. Create JSON file in `docs/records/` or `data/` directory
-2. Include core schema fields:
-   - `$type` — Always `cx.vmx.matadisco` at the top level
+1. Create the JSON file in `docs/records/` (test/example) or `data/` (bulk corpora)
+2. Core fields (base `cx.vmx.matadisco` Lexicon):
+   - `$type`: `cx.vmx.matadisco`
    - `resource`
    - `publishedAt`
-   - `tags`
+   - `tags` (optional)
    - `preview` (optional)
-3. Include custom top-level key matching your tag:
-   - `project-hierion` for datasets
-   - `cadmies` for concepts
-4. Inside your custom key, add a `$type` field with your Lexicon ID:
-   - `org.project-hierion.llmdatahub` for datasets
-   - `org.project-hierion.cadmies` for concepts
-5. Validate against Lexicon schema
+3. Custom top-level key identifying the origin schema:
+   - `project-hierion` for LLMDataHub dataset records — nested `$type`: `org.project-hierion.llmdatahub`
+   - `cadmies` for CADMIES concept records — nested `$type`: `org.project-hierion.cadmies`
+4. Populate the required nested fields per `docs/lexicon/`
 
-### Step 3: Schema Validation
-
-Use the producer script to validate records before publishing:
+### Step 3: Schema Validation (offline)
 
 ```bash
-python scripts/matadisco_producer.py --validate --file docs/records/test-dataset.json
+python scripts/matadisco_producer.py --validate --file docs/records/test-dolphin-dataset.json
 ```
 
-Step 4: Dry Run
-Run a dry-run to preview what will be published:
+### Step 4: Dry Run
 
-bash
-python scripts/matadisco_producer.py --dry-run --file docs/records/test-dataset.json
-Step 5: Publish
-Publish the record:
+```bash
+python scripts/matadisco_producer.py --dry-run --file docs/records/test-dolphin-dataset.json
+```
 
-bash
-python scripts/matadisco_producer.py --publish --file docs/records/test-dataset.json
-Step 6: Verify
-Check the Matadisco network for the record
+### Step 5: Publish
 
-Confirm record appears with correct data
+```bash
+python scripts/matadisco_producer.py --publish --file docs/records/test-dolphin-dataset.json
+```
 
-Log the publication in the publishing log
+### Step 6: Verify
 
-Rate Limit Compliance
-Monitor rate limit headers returned by ATProto
+1. Confirm the record resolves on the network (PDS firehose / Matadisco indexer)
+2. Log the publication in the publishing log below
 
-If approaching limits, pause and resume after cooldown
+## Rate Limit Compliance
 
-Use spreading logic for bulk publishing
+- Monitor rate limit headers returned by ATProto
+- Pause and resume after cooldown when approaching limits
+- Use `--spread` for bulk publishing (delays scale linearly, default 1-5 s)
 
-Default delay between publishes: 1-5 seconds
+## Publishing Log
 
-Publishing Log
-Maintain a log of all published records:
-
-markdown
-| Date | Record | Type | Status | Notes |
-|------|--------|------|--------|-------|
+| Date (Zulu) | Record | Type | Status | Notes |
+|--------------|--------|------|--------|-------|
 | 2026-07-31 | dolphin | dataset | Published | MIT license verified |
-Rollback Procedure
-If a record needs to be removed:
 
-Use ATProto delete operation
+## Rollback Procedure
 
-Document the removal
+1. Use the ATProto `deleteRecord` operation
+2. Document the removal
+3. Update the publishing log
 
-Update publishing log
+## Example Record
 
-Example Record
-json
+```json
 {
   "$type": "cx.vmx.matadisco",
   "resource": "https://huggingface.co/datasets/QuixiAI/dolphin",
@@ -118,7 +104,7 @@ json
     "organization": "QuixiAI",
     "authors": ["Eric Hartford"],
     "license": "MIT",
-    "description": "An attempt to replicate Microsoft's Orca — instruction-following dataset with complex explanation traces.",
+    "description": "An instruction-following dataset with complex explanation traces, replicating the Microsoft Orca approach.",
     "source": "https://huggingface.co/datasets/QuixiAI/dolphin",
     "originalRepo": "https://github.com/Zjh-819/LLMDataHub",
     "size": "~4.5M rows",
@@ -128,7 +114,12 @@ json
     "sourceDate": "2023-07-01 (Hugging Face commit date — closest available published date for this dataset)"
   }
 }
-Version History
-Date	Version	Changes
-2026-08-05	1.0	Initial SOP definition
-2026-08-05	1.1	Added $type field requirements and corrected example
+```
+
+## Version History
+
+| Date | Version | Changes |
+|------|---------|---------|
+| 2026-08-05 | 1.0 | Initial SOP definition |
+| 2026-08-05 | 1.1 | Added $type field requirements and corrected example |
+| 2026-12-15 | 1.2 | Lexicon IDs normalized to org.project-hierion.*; nested $type clarified; Zulu timestamps in log |

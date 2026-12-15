@@ -1,176 +1,118 @@
-# Hierion-Matadisco
-
-**Project Hierion's Producer for publishing LLMDataHub dataset metadata and CADMIES concepts to the Matadisco decentralized data discovery network (AT Protocol)**
+<p align="center">
+  <h1 align="center">🍄 Hierion-Matadisco</h1>
+  <p align="center"><strong>Decentralized data discovery records from Project Hierion — published to the <a href="https://github.com/vmx/matadisco">Matadisco</a> network over AT&nbsp;Protocol.</strong></p>
+  <p align="center">
+    <a href="https://github.com/Project-Hierion/hierion-matadisco/actions/workflows/ci.yml"><img src="https://github.com/Project-Hierion/hierion-matadisco/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+    <img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python 3.10+">
+    <a href="https://pds.project-hierion.org"><img src="https://img.shields.io/badge/PDS-pds.project--hierion.org-6d4aff.svg" alt="PDS"></a>
+    <a href="https://pdsportal.project-hierion.org"><img src="https://img.shields.io/badge/Portal-pdsportal.project--hierion.org-6d4aff.svg" alt="Portal"></a>
+    <a href="https://github.com/vmx/matadisco"><img src="https://img.shields.io/badge/network-Matadisco-%23FF6600.svg" alt="Matadisco"></a>
+  </p>
+</p>
 
 ---
 
 ## Overview
 
-This repository contains the producer pipeline for publishing two types of records to the [Matadisco](https://github.com/vmx/matadisco) network:
+This repository contains the producer pipeline for publishing two kinds of records to the [Matadisco](https://github.com/vmx/matadisco) network — a decentralized data discovery network built by the IPFS Foundation on AT Protocol (the same protocol Bluesky runs on). Think of Matadisco as a card catalog for datasets: anyone can publish lightweight records pointing to data resources, and anyone can discover them without a central gatekeeper.
 
-1. **LLMDataHub datasets** — License-audited, fully attributed dataset metadata from our reorganized fork of the LLMDataHub repository
-2. **CADMIES concepts** — Knowledge graph concepts (636 total) from the CADMIES project, linked to public gateway concept cards
+We publish:
 
-Matadisco is a decentralized data discovery network built by the IPFS Foundation on AT Protocol (the same protocol Bluesky runs on). It functions as a card catalog for datasets, allowing anyone to publish lightweight records pointing to data resources.
+1. **LLMDataHub datasets** — license-audited, fully attributed dataset metadata from our reorganized fork of LLMDataHub
+2. **CADMIES concepts** — knowledge-graph concepts (636 planned) from the CADMIES project, linked to public gateway concept cards
 
----
+## Live Infrastructure
 
-## Goals
+| Service | URL | What it does |
+|---------|-----|--------------|
+| PDS | [pds.project-hierion.org](https://pds.project-hierion.org) | Self-hosted ATProto data server holding all published records |
+| Portal | [pdsportal.project-hierion.org](https://pdsportal.project-hierion.org) | Indexer + API + frontend for browsing our published records |
 
-- Publish clean, license-audited dataset references to Matadisco with full attribution
-- Make CADMIES concepts discoverable through the decentralized network
-- Establish a reproducible pipeline for future data publishing
-- Contribute non-geospatial content to the Matadisco ecosystem as an early adopter
+## Quick Start
 
----
-
-## Repository Structure (planned, might change as we go)
-```text
-hierion-matadisco/
-├── docs/
-│ ├── README.md # Documentation overview
-│ ├── schema/
-│ │ ├── llmdatahub-schema.md # Custom schema for dataset records
-│ │ └── cadmies-schema.md # Custom schema for concept records
-│ ├── audit/
-│ │ ├── license-audit.md # Full license audit results
-│ │ └── methodology.md # Audit methodology and criteria
-│ ├── operations/
-│ │ ├── setup.md # Environment setup instructions
-│ │ ├── manual-run.md # How to run the producer manually
-│ │ └── github-actions.md # GitHub Actions automation (future)
-│ ├── records/
-│ │ ├── test-dataset.json # Test record: LLMDataHub dataset
-│ │ ├── test-concept.json # Test record: CADMIES concept
-│ │ └── examples/ # Additional example records
-│ ├── research/
-│ │ ├── gdi-de-analysis.md # Analysis of gdi-de-csw-to-atproto
-│ │ └── rate-limits.md # Rate limit strategy documentation
-│ └── experiments/
-│ └── YYYY-MM-DD-description.md # R&D session logs
-├── scripts/
-│ └── matadisco_producer.py # Main producer script
-├── data/
-│ ├── llmdatahub/ # Dataset metadata from LLMDataHub
-│ └── cadmies/ # Concept data from CADMIES
-├── tests/
-│ └── test_producer.py # Unit tests (future)
-├── requirements.txt # Python dependencies
-├── .env.example # Environment variables template
-├── LICENSE # MIT License
-└── README.md # This file
-```
-
----
-
-## Dependencies
-
-- Python 3.10+
-- AT Protocol Python SDK (`atproto`)
-- python-dotenv (for environment variables)
-
-See `requirements.txt` for full list.
-
----
-
-## Setup
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/project-hierion/hierion-matadisco.git
-   cd hierion-matadisco
-   ```
-
-2. Create and activate a virtual environment:
-    ```bash
-    `python -m venv venv
-    source venv/bin/activate  # On Windows: venv\Scripts\activate
-    ```
-
-3. Install dependencies:
-    ```bash
-    pip install -r requirements.txt
-    ```
-    
-4. Copy the environment template and fill in your credentials:
-    ```bash
-    cp .env.example .env
-    ```
-    
-Edit .env with your PDS endpoint, handle, and app password.
-
-## Usage
-
-Manual Run (for testing)
 ```bash
-python scripts/matadisco_producer.py --record-type dataset --dry-run
-python scripts/matadisco_producer.py --record-type concept --dry-run
+git clone https://github.com/Project-Hierion/hierion-matadisco.git
+cd hierion-matadisco
+python -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env    # fill in credentials when ready to publish
+
+# Validate all shipped records — offline, no credentials needed
+python scripts/matadisco_producer.py --validate --dir docs/records/
 ```
 
-*Remove --dry-run to actually publish.*
+## Records
 
-Full Audit and Publish
-```bash
-python scripts/matadisco_producer.py --audit      # Run license audit
-python scripts/matadisco_producer.py --publish    # Publish all audited records
-```
+Two custom Lexicons (namespace `org.project-hierion.*`), both extending the base [`cx.vmx.matadisco`](https://github.com/vmx/matadisco/blob/main/lexicons/cx.vmx.matadisco.json) record:
+
+| Lexicon | Content | Example |
+|---------|---------|---------|
+| `org.project-hierion.llmdatahub` | Dataset records (name, organization, authors, license, attribution, source) | [dolphin](docs/records/test-dolphin-dataset.json) |
+| `org.project-hierion.cadmies` | Concept records (name, ID, definition, domains, source) | [anattā](docs/records/test-concept-anatta.json) |
+
+Every record carries the base Matadisco fields (`$type`, `resource`, `publishedAt`, `tags`) plus its custom payload block.
 
 ## License Audit Policy
 
-We only publish datasets with explicit open licenses:
+We only publish datasets with explicit open licenses: MIT, Apache 2.0, CC-BY, BSD, GPL. Anything ambiguous or restrictive is skipped — full attribution (authors, sources, license citations) is always included. See [docs/audit/license-audit.md](docs/audit/license-audit.md) for the full audit and [methodology](docs/audit/methodology.md).
 
-MIT
+## Testing
 
-Apache 2.0
+```bash
+pip install pytest
+pytest tests/ -v
+```
 
-CC-BY (any version)
+Offline validator tests: all shipped records must pass Lexicon validation, malformed records must be rejected, loaders and rate-limit spread are covered. CI runs the same suite plus a full-record smoke validation on every push and PR.
 
-BSD (any version)
+## Development Workflow
 
-GPL (any version)
+```
+License audit → prepare record → --validate → --dry-run → --publish → verify on network
+```
 
-Datasets with no license, unclear licensing, or restrictive terms are skipped. Full attribution is always included: authors, sources, and license citations.
+Full procedure: [SOP — Matadisco Publishing](docs/operations/sop-matadisco-publishing.md). Contributions follow the same rigor: documented, validated, reproducible. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Community & Collaboration
+## Repository Structure
 
-We'll obtain guidance from the Matadisco team as work progresses. 
-
-### Our process:
-
-Design schema
-
-Share with vmx (Matadisco lead) for review
-
-Incorporate feedback
-
-Build test records
-
-Share records for final review
-
-Publish officially
-
-*We're early adopters contributing non-geospatial content to perform trial runs of the network.* **For science! =)**
+```text
+hierion-matadisco/
+├── docs/
+│   ├── audit/        # License audit + methodology
+│   ├── experiments/  # Dated R&D session logs (the scientific record)
+│   ├── lexicon/      # Lexicon definitions
+│   ├── operations/    # Setup, manual run, publishing SOP
+│   ├── records/      # Shipped example/test records
+│   ├── research/     # Analyses (gdi-de, rate limits)
+│   └── schema/       # Schema docs
+├── scripts/          # matadisco_producer.py
+├── data/             # Bulk record corpora (LLMDataHub, CADMIES)
+├── tests/            # Offline pytest suite
+└── .github/          # CI workflow
+```
 
 ## Related Repositories
 
-LLMDataHub — Our reorganized fork
+- [Matadisco](https://github.com/vmx/matadisco) — the network (IPFS Foundation, lexicon `cx.vmx.matadisco`)
+- [LLMDataHub](https://github.com/Zjh-819/LLMDataHub) — upstream dataset catalog (our reorganized fork in-progress)
+- [CADMIES](https://github.com/Project-Hierion/Hierion-CADMIES) — the knowledge graph behind our concepts
+- [gdi-de-csw-to-atproto](https://github.com/KnutZH/gdi-de-csw-to-atproto) — reference producer
 
-CADMIES — Knowledge graph
+## Community & Collaboration
 
-Matadisco — Decentralized data discovery network
+We are early adopters contributing non-geospatial content to perform trial runs of the network. Our process: design schema → share with vmx (Matadisco lead) for review → incorporate feedback → build test records → share for final review → publish officially.
 
-gdi-de-csw-to-atproto — Reference producer
+**For science! =)**
 
 ## License
 
-MIT License — see LICENSE for details.
+MIT — see [LICENSE](LICENSE).
 
 ## Acknowledgments
 
-vmx and the IPFS Foundation for building Matadisco
+- vmx and the IPFS Foundation for building Matadisco
+- The AT Protocol team for the underlying infrastructure
+- All dataset authors and contributors — we credit you fully
 
-The AT Protocol team for the underlying infrastructure
-
-All dataset authors and contributors — we credit you fully
-
- 🍄
+🍄 *The mycelium publishes.*
