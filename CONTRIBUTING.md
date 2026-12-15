@@ -60,46 +60,49 @@ Matadisco is a decentralized data discovery network built by the IPFS Foundation
 Before submitting changes:
 
 1. Validate records against Lexicons:
-   ```bash
-   python scripts/matadisco_producer.py --validate --file docs/records/your-record.json
-   ```
 
-Run dry-run to preview:
+```bash
+python scripts/matadisco_producer.py --validate --file docs/records/your-record.json
+```
 
-bash
+2. Run a dry-run to preview:
+
+```bash
 python scripts/matadisco_producer.py --dry-run --file docs/records/your-record.json
-Ensure no rate limit issues:
+```
 
-bash
-python scripts/matadisco_producer.py --publish --file docs/records/your-record.json --spread
-License Audit Guidelines
+3. Run the test suite:
+
+```bash
+pip install pytest
+pytest tests/ -v
+```
+
+CI runs the same suite plus a full-record smoke validation on every push and PR. Keep it green.
+
+### License Audit Guidelines
+
 If adding new datasets:
 
-Verify explicit open license (MIT, Apache, CC-BY, BSD, GPL)
+- Verify explicit open license (MIT, Apache, CC-BY, BSD, GPL)
+- Document in `docs/audit/license-audit.md`
+- Full attribution to original authors
+- No license or restrictive license = skip
 
-Document in docs/audit/license-audit.md
+## PR Review Process
 
-Full attribution to original authors
+- All PRs require at least one review
+- Automated validation runs on push
+- Address all review comments
+- Keep PRs focused on a single change
 
-No license or restrictive license = skip
+## Code of Conduct
 
-PR Review Process
-All PRs require at least one review
+- Be respectful and inclusive
+- Focus on constructive feedback
+- Assume good faith
+- Help others learn
 
-Automated validation runs on push
+## Questions?
 
-Address all review comments
-
-Keep PRs focused on a single change
-
-Code of Conduct
-Be respectful and inclusive
-
-Focus on constructive feedback
-
-Assume good faith
-
-Help others learn
-
-Questions?
 Open an issue or reach out via the Project Hierion contact methods listed in the README.

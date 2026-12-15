@@ -23,7 +23,7 @@ The repository uses scheduled GitHub Actions workflows to:
 
 ### 2. Rate Limit Spreading
 
-When a large batch of new records is detected, the pipeline spreads publishing over time to avoid hitting AT Protocol rate limits [citation:vmx-email].
+When a large batch of new records is detected, the pipeline spreads publishing over time to avoid hitting AT Protocol rate limits *(per correspondence with vmx)*.
 
 **How it works:**
 - Records are queued
@@ -51,7 +51,7 @@ Records are generated from CSW metadata, mapping fields to the `cx.vmx.matadisco
 
 | Pattern | Our Implementation |
 |---------|-------------------|
-| GitHub Actions automation | Future: `./github/workflows/publish.yml` |
+| GitHub Actions automation | Future: `.github/workflows/publish.yml` |
 | Rate limit spreading | Current: `--spread` flag in producer script |
 | Authentication pattern | Current: `authenticate()` method |
 | Record validation | Current: `validate_record()` method |

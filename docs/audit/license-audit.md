@@ -50,3 +50,10 @@ The full license audit is being conducted by reviewing each dataset in the LLMDa
 | 2026-07-31 | lima | ❌ SKIP | CC BY-NC 4.0 - non-commercial restriction |
 
 **Note**: This is a starter document.
+
+## Version History
+
+| Date | Version | Changes |
+|------|---------|---------|
+| 2026-07-31 | 1.0 | Initial audit document (starter) |
+| 2026-12-15 | 1.1 | Version history added for uniformity |

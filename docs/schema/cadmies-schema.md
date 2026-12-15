@@ -20,27 +20,32 @@ All records must include the core fields defined by the Matadisco lexicon:
 }
 ```
 
-Core Field Definitions
-Field	Type	Required	Description
-resource	string	Yes	URI or Permanent CID pointing to the concept (gateway page or content-addressed card)
-publishedAt	string	Yes	Date the record was prepared (ISO format YYYY-MM-DD)
-tags	array	No	Max 20 tags, each 1-200 characters. Must include cadmies plus concept-specific tags
-preview	object	No	Preview link with mimeType and URL for quick reference
-Custom Top-Level Key: cadmies
-All CADMIES concept metadata lives under the cadmies key. This key must match the cadmies tag in the tags array.
+## Core Field Definitions
 
-$type Field
-Records published to Matadisco require two $type fields:
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| resource | string | Yes | URI or Permanent CID pointing to the concept (gateway page or content-addressed card) |
+| publishedAt | string | Yes | Date the record was prepared (ISO format YYYY-MM-DD) |
+| tags | array | No | Max 20 tags, each 1-200 characters. Must include `cadmies` plus concept-specific tags |
+| preview | object | No | Preview link with mimeType and URL for quick reference |
 
-Top-level $type — Always cx.vmx.matadisco. This identifies the record as a Matadisco record to the network.
+## Custom Top-Level Key: cadmies
 
-Custom $type — Inside your custom key (cadmies), use your Lexicon ID (org.project-hierion.cadmies). This identifies the structure of your custom data.
+All CADMIES concept metadata lives under the `cadmies` key. This key must match the `cadmies` tag in the tags array.
 
-Schema Structure
-json
+## $type Field
+
+Records published to Matadisco require two `$type` fields:
+
+- **Top-level `$type`** — Always `cx.vmx.matadisco`. This identifies the record as a Matadisco record to the network.
+- **Custom `$type`** — Inside your custom key (`cadmies`), use your Lexicon ID (`org.project-hierion.cadmies`). This identifies the structure of your custom data.
+
+## Schema Structure
+
+```json
 {
   "cadmies": {
-    "$type": "org.org.project-hierion.cadmies",
+    "$type": "org.project-hierion.cadmies",
     "conceptName": "string",
     "conceptId": "string (CID or UUID)",
     "definition": "string",
@@ -51,64 +56,42 @@ json
     "sourceDate": "string (with disclaimer)"
   }
 }
-Field Definitions
-Field	Type	Required	Description
-conceptName	string	Yes	Display name of the concept
-conceptId	string	Yes	Unique identifier (Permanent CID or custom ID)
-definition	string	Yes	Concise definition of the concept
-coreInsight	string	No	The fundamental insight or key takeaway
-domains	array	Yes	Canonical domains the concept belongs to (max 15 domains)
-source	URI	Yes	Link to the concept's location (gateway page or raw card)
-attribution	string	Yes	Credit statement for the concept source
-sourceDate	string	Yes	Date the record was prepared, with disclaimer if approximate
-Domains
+```
+
+## Field Definitions
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| conceptName | string | Yes | Display name of the concept |
+| conceptId | string | Yes | Unique identifier (Permanent CID or custom ID) |
+| definition | string | Yes | Concise definition of the concept |
+| coreInsight | string | No | The fundamental insight or key takeaway |
+| domains | array | Yes | Canonical domains the concept belongs to (max 15 domains) |
+| source | URI | Yes | Link to the concept location (gateway page or raw card) |
+| attribution | string | Yes | Credit statement for the concept source |
+| sourceDate | string | Yes | Date the record was prepared, with disclaimer if approximate |
+
+## Domains
+
 Concepts are tagged with one or more of the 15 canonical domains:
 
-Physics
+Physics, Philosophy, Biology, Mathematics, Consciousness, Chemistry, Ethics, Computer Science, Psychology, Spirituality, Neuroscience, Sociology, Economics, Ecology, Medicine
 
-Philosophy
+## Tagging Guidelines
 
-Biology
+**Required tags:**
 
-Mathematics
+- `cadmies` — always included
 
-Consciousness
+**Recommended tags:**
 
-Chemistry
+- Concept name (e.g., anatta, interconnectedness)
+- Domains (e.g., philosophy, consciousness, spirituality)
+- Category (e.g., buddhism, knowledge-graph)
 
-Ethics
+## Example Record
 
-Computer Science
-
-Psychology
-
-Spirituality
-
-Neuroscience
-
-Sociology
-
-Economics
-
-Ecology
-
-Medicine
-
-Tagging Guidelines
-Required tags:
-
-cadmies — always included
-
-Recommended tags:
-
-Concept name (e.g., anatta, interconnectedness)
-
-Domains (e.g., philosophy, consciousness, spirituality)
-
-Category (e.g., buddhism, knowledge-graph)
-
-Example Record
-json
+```json
 {
   "$type": "cx.vmx.matadisco",
   "resource": "ipfs://bafyreicunstgpwqzev3aqplnsgiyftsgr3jqwpgg2wgqrmthytt4fhsb2m",
@@ -119,7 +102,7 @@ json
     "url": "https://project-hierion.org/#anatta-not-self"
   },
   "cadmies": {
-    "$type": "org.org.project-hierion.cadmies",
+    "$type": "org.project-hierion.cadmies",
     "conceptName": "Anatta Not Self",
     "conceptId": "bafyreicunstgpwqzev3aqplnsgiyftsgr3jqwpgg2wgqrmthytt4fhsb2m",
     "definition": "The Buddhist concept that there is no permanent, unchanging self or ego; instead, self-identities are dependent on various factors and constantly changing.",
@@ -130,7 +113,12 @@ json
     "sourceDate": "2026-07-31 (record preparation date)"
   }
 }
-Version History
-Date	Version	Changes
-2026-07-31	1.0	Initial schema definition
-2026-08-05	1.1	Added $type field documentation and corrected example
+```
+
+## Version History
+
+| Date | Version | Changes |
+|------|---------|---------|
+| 2026-07-31 | 1.0 | Initial schema definition |
+| 2026-08-05 | 1.1 | Added $type field documentation and corrected example |
+| 2026-12-15 | 1.2 | Restored code fences and tables; corrected org.org typos to org.project-hierion.* |

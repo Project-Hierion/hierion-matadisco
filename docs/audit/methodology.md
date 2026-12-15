@@ -95,19 +95,20 @@ Each dataset entry in `license-audit.md` should follow this format:
 
 ## Notes on Specific Licenses
 
-| License |	Acronym | Eligibility | Notes
-|---------|---------|--------|-------|
-MIT	| MIT	| ✅	| Permissive, widely used
-Apache 2.0	| Apache	| ✅	| Permissive with patent grant
-Creative Commons Attribution	| CC BY	| ✅	| All versions accepted
-Creative Commons Non-Commercial	| CC BY-NC	| ❌	| Non-commercial restriction
-Creative Commons No Derivatives	| CC BY-ND	| ❌	| No derivatives restriction
-BSD 2-Clause/3-Clause	| BSD	| ✅	| Permissive
-GNU General Public License	| GPL	| ✅	| Copyleft, acceptable
-Research Only	| N/A	| ❌	| Too restrictive for publishing
+| License | Acronym | Eligibility | Notes |
+|---------|---------|------------|-------|
+| MIT | MIT | ✅ | Permissive, widely used |
+| Apache 2.0 | Apache | ✅ | Permissive with patent grant |
+| Creative Commons Attribution | CC BY | ✅ | All versions accepted |
+| Creative Commons Non-Commercial | CC BY-NC | ❌ | Non-commercial restriction |
+| Creative Commons No Derivatives | CC BY-ND | ❌ | No derivatives restriction |
+| BSD 2-Clause/3-Clause | BSD | ✅ | Permissive |
+| GNU General Public License | GPL | ✅ | Copyleft, acceptable |
+| Research Only | N/A | ❌ | Too restrictive for publishing |
 
 ## Version History
 
-| Date |	Version |	Changes
-|---------|---------|--------|
-| 2026-07-31	| 1.0	| Initial methodology definition
+| Date | Version | Changes |
+|------|---------|---------|
+| 2026-07-31 | 1.0 | Initial methodology definition |
+| 2026-12-15 | 1.1 | Fixed broken tables (tab-separated to pipe format) |

@@ -19,7 +19,7 @@ Before starting an audit, ensure:
 
 - [ ] Dataset source URL is known
 - [ ] Dataset is in the LLMDataHub fork
-- [ ] Access to the dataset's repository or documentation
+- [ ] Access to the dataset repository or documentation
 
 ## Audit Criteria
 
@@ -39,7 +39,7 @@ A dataset is skipped if:
 - No license is specified or findable
 - License is unclear or ambiguous
 - License is restrictive (e.g., CC BY-NC, research-only)
-- License uses non-standard terms that don't clearly grant open use
+- License uses non-standard terms that do not clearly grant open use
 
 ## Audit Workflow
 
@@ -81,17 +81,17 @@ Add an entry to the audit log:
 | dataset-name | MIT | ✅ PASS | Verified in README. Author: Author Name. |
 ```
 
-Step 5: Attribution
-Record the author(s) or organization responsible for the dataset
+### Step 5: Attribution
 
-Note any citation requirements
+- Record the author(s) or organization responsible for the dataset
+- Note any citation requirements
+- Add to attribution field in the record
 
-Add to attribution field in the record
+## Audit Log Format
 
-Audit Log Format
-Maintain a comprehensive audit log in docs/audit/license-audit.md:
+Maintain a comprehensive audit log in `docs/audit/license-audit.md`:
 
-markdown
+```markdown
 # LLMDataHub License Audit
 
 ## Audit Status
@@ -108,27 +108,35 @@ markdown
 |------|---------|--------|-------|
 | 2026-07-31 | dolphin | ✅ PASS | MIT license verified |
 | 2026-07-31 | ultrachat | ✅ PASS | MIT license verified |
-Verification Checklist
+```
+
+## Verification Checklist
+
 For each dataset, verify:
 
-□ License is explicitly stated
-□ License is open (permissive or copyleft)
-□ License source is documented
-□ Author/organization is credited
-□ Any citation requirements are noted
-□ Audit log is updated
+- [ ] License is explicitly stated
+- [ ] License is open (permissive or copyleft)
+- [ ] License source is documented
+- [ ] Author/organization is credited
+- [ ] Any citation requirements are noted
+- [ ] Audit log is updated
 
-Notes on Specific Licenses
-License	Acronym	Eligibility	Notes
-MIT	MIT	✅ PASS	Permissive, widely used
-Apache 2.0	Apache	✅ PASS	Permissive with patent grant
-Creative Commons Attribution	CC BY	✅ PASS	All versions accepted
-Creative Commons Non-Commercial	CC BY-NC	❌ SKIP	Non-commercial restriction
-Creative Commons No Derivatives	CC BY-ND	❌ SKIP	No derivatives restriction
-BSD 2-Clause/3-Clause	BSD	✅ PASS	Permissive
-GNU General Public License	GPL	✅ PASS	Copyleft, acceptable
-Research Only	N/A	❌ SKIP	Too restrictive for publishing
+## Notes on Specific Licenses
 
-Version History
-Date	Version	Changes
-2026-08-05	1.0	Initial SOP definition
+| License | Acronym | Eligibility | Notes |
+|---------|---------|-------------|-------|
+| MIT | MIT | ✅ PASS | Permissive, widely used |
+| Apache 2.0 | Apache | ✅ PASS | Permissive with patent grant |
+| Creative Commons Attribution | CC BY | ✅ PASS | All versions accepted |
+| Creative Commons Non-Commercial | CC BY-NC | ❌ SKIP | Non-commercial restriction |
+| Creative Commons No Derivatives | CC BY-ND | ❌ SKIP | No derivatives restriction |
+| BSD 2-Clause/3-Clause | BSD | ✅ PASS | Permissive |
+| GNU General Public License | GPL | ✅ PASS | Copyleft, acceptable |
+| Research Only | N/A | ❌ SKIP | Too restrictive for publishing |
+
+## Version History
+
+| Date | Version | Changes |
+|------|---------|---------|
+| 2026-08-05 | 1.0 | Initial SOP definition |
+| 2026-12-15 | 1.1 | Restored code fences and tables |
