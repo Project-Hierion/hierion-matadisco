@@ -232,6 +232,50 @@ class MatadiscoProducer:
                 logger.error(f"Response: {e.response.text}")
             return False
 
+    def delete_record(self, rkey: str) -> bool:
+        """Delete a single record from the PDS by record key."""
+        if self.dry_run:
+            logger.info(f"DRY RUN: Would delete cx.vmx.matadisco/{rkey}")
+            return True
+
+        if not self.access_token:
+            logger.error("Not authenticated. Call authenticate() first.")
+            return False
+
+        try:
+            logger.info(f"Deleting record cx.vmx.matadisco/{rkey}...")
+            response = requests.post(
+                f"{self.pds_url}/xrpc/com.atproto.repo.deleteRecord",
+                json={
+                    "collection": COLLECTION,
+                    "repo": self.did,
+                    "rkey": rkey
+                },
+                headers={
+                    "Authorization": f"Bearer {self.access_token}",
+                    "Content-Type": "application/json"
+                }
+            )
+
+            if response.status_code == 429:
+                reset = response.headers.get("ratelimit-reset")
+                reset_time = int(reset) if reset else time.time() + 60
+                wait_seconds = max(reset_time - time.time(), 1)
+                logger.warning(f"Rate limit hit. Waiting {wait_seconds:.1f}s...")
+                time.sleep(wait_seconds)
+                return self.delete_record(rkey)
+
+            if response.status_code not in (200, 204):
+                logger.error(f"Server response: {response.status_code} {response.text}")
+                return False
+
+            logger.info(f"Record deleted successfully: cx.vmx.matadisco/{rkey}")
+            return True
+
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Failed to delete: {e}")
+            return False
+
     def calculate_delay(self, index: int, total: int) -> float:
         """Calculate delay based on position in batch."""
         if total <= 1:
@@ -272,12 +316,29 @@ def main():
     parser.add_argument("--file", help="Path to a single JSON record file")
     parser.add_argument("--dir", help="Directory containing JSON records")
     parser.add_argument("--spread", action="store_true", help="Spread publishing over time to respect rate limits")
+    parser.add_argument("--delete", action="store_true", help="Delete a record by rkey from the PDS (irreversible)")
+    parser.add_argument("--rkey", help="Record key of the record to delete")
 
     args = parser.parse_args()
 
-    if not args.validate and not args.publish and not args.dry_run:
+    if not args.validate and not args.publish and not args.dry_run and not args.delete:
         parser.print_help()
         sys.exit(1)
+
+    # Delete mode (requires credentials, irreversible) — routed before record loading
+    if args.delete:
+        if not args.rkey:
+            logger.error("Please specify --rkey for deletion")
+            sys.exit(1)
+        if not HANDLE or not APP_PASSWORD:
+            logger.error("Missing credentials. Set MATADISCO_HANDLE and MATADISCO_APP_PASSWORD in .env")
+            sys.exit(1)
+        producer = MatadiscoProducer(PDS_URL, HANDLE, APP_PASSWORD, dry_run=args.dry_run)
+        if not args.dry_run and not producer.authenticate():
+            sys.exit(1)
+        ok = producer.delete_record(args.rkey)
+        logger.info(f"Deletion outcome: {ok} for cx.vmx.matadisco/{args.rkey}")
+        sys.exit(0 if ok else 1)
 
     # Load records
     records = []
