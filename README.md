@@ -48,7 +48,7 @@ Two custom Lexicons (namespace `org.project-hierion.*`), both extending the base
 
 | Lexicon | Content | Example |
 |---------|---------|---------|
-| `org.project-hierion.llmdatahub` | Dataset records (name, organization, authors, license, attribution, source) | [dolphin](docs/records/test-dolphin-dataset.json) |
+| `org.project-hierion.llmdatahub` | Dataset records (name, organization, authors, license, attribution, source) | see [schema doc](docs/schema/llmdatahub-schema.md) |
 | `org.project-hierion.cadmies` | Concept records (name, ID, definition, domains, source) | [anattā](docs/records/test-concept-anatta.json) |
 
 Every record carries the base Matadisco fields (`$type`, `resource`, `publishedAt`, `tags`) plus its custom payload block.

@@ -71,7 +71,7 @@ Expected output includes `✅ Record validates against cx.vmx.matadisco Lexicon`
 ## Step 6: Test a Dry Run
 
 ```bash
-python scripts/matadisco_producer.py --dry-run --file docs/records/test-dolphin-dataset.json
+python scripts/matadisco_producer.py --dry-run --file docs/records/test-concept-anatta.json
 ```
 
 Expected: a JSON preview of the record. Nothing is sent to the network.
@@ -97,3 +97,4 @@ Expected: a JSON preview of the record. Nothing is sent to the network.
 |------|---------|---------|
 | 2026-08-05 | 1.0 | Initial setup documentation |
 | 2026-12-15 | 1.1 | Corrected lexicon references; dependency list aligned with requirements.txt; Zulu timestamps |
+| 2026-12-15 | 1.2 | Dropped dolphin record (corporate-giant ban); examples now use the anatta concept record |

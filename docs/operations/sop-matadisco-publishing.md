@@ -48,19 +48,19 @@ Standard operating procedure for publishing records from Project Hierion to the 
 ### Step 3: Schema Validation (offline)
 
 ```bash
-python scripts/matadisco_producer.py --validate --file docs/records/test-dolphin-dataset.json
+python scripts/matadisco_producer.py --validate --file docs/records/test-concept-anatta.json
 ```
 
 ### Step 4: Dry Run
 
 ```bash
-python scripts/matadisco_producer.py --dry-run --file docs/records/test-dolphin-dataset.json
+python scripts/matadisco_producer.py --dry-run --file docs/records/test-concept-anatta.json
 ```
 
 ### Step 5: Publish
 
 ```bash
-python scripts/matadisco_producer.py --publish --file docs/records/test-dolphin-dataset.json
+python scripts/matadisco_producer.py --publish --file docs/records/test-concept-anatta.json
 ```
 
 ### Step 6: Verify
@@ -78,7 +78,7 @@ python scripts/matadisco_producer.py --publish --file docs/records/test-dolphin-
 
 | Date (Zulu) | Record | Type | Status | Notes |
 |--------------|--------|------|--------|-------|
-| 2026-07-31 | dolphin | dataset | Published | MIT license verified |
+| 2026-07-31 | dolphin | dataset | Published (RETRACTED 2026-12-15 — corporate-giant ban) | MIT license verified |
 
 ## Rollback Procedure
 
@@ -91,27 +91,27 @@ python scripts/matadisco_producer.py --publish --file docs/records/test-dolphin-
 ```json
 {
   "$type": "cx.vmx.matadisco",
-  "resource": "https://huggingface.co/datasets/QuixiAI/dolphin",
+  "resource": "https://example.org/datasets/wikitext",
   "publishedAt": "2023-07-01",
-  "tags": ["project-hierion", "dolphin", "instruction-tuning", "sft", "text-generation"],
+  "tags": ["project-hierion", "wikitext", "language-modeling", "text-generation"],
   "preview": {
     "mimeType": "text/html",
-    "url": "https://huggingface.co/datasets/QuixiAI/dolphin"
+    "url": "https://example.org/datasets/wikitext"
   },
   "project-hierion": {
     "$type": "org.project-hierion.llmdatahub",
-    "datasetName": "dolphin",
-    "organization": "QuixiAI",
-    "authors": ["Eric Hartford"],
-    "license": "MIT",
-    "description": "An instruction-following dataset with complex explanation traces, replicating the Microsoft Orca approach.",
-    "source": "https://huggingface.co/datasets/QuixiAI/dolphin",
+    "datasetName": "wikitext",
+    "organization": "Wikimedia Foundation",
+    "authors": ["Wikimedia Foundation"],
+    "license": "CC BY-SA 4.0",
+    "description": "Language modeling dataset derived from Wikipedia articles, curated for long-context training.",
+    "source": "https://example.org/datasets/wikitext",
     "originalRepo": "https://github.com/Zjh-819/LLMDataHub",
-    "size": "~4.5M rows",
+    "size": "~100M tokens",
     "language": "en",
     "format": "jsonl",
-    "attribution": "Original dataset by QuixiAI (Eric Hartford) under MIT License. Sourced from LLMDataHub.",
-    "sourceDate": "2023-07-01 (Hugging Face commit date — closest available published date for this dataset)"
+    "attribution": "Derived from Wikipedia content licensed CC BY-SA 4.0 by the Wikimedia Foundation. Sourced from LLMDataHub.",
+    "sourceDate": "2023-07-01 (dataset publication date — closest available published date for this dataset)"
   }
 }
 ```
@@ -123,3 +123,4 @@ python scripts/matadisco_producer.py --publish --file docs/records/test-dolphin-
 | 2026-08-05 | 1.0 | Initial SOP definition |
 | 2026-08-05 | 1.1 | Added $type field requirements and corrected example |
 | 2026-12-15 | 1.2 | Lexicon IDs normalized to org.project-hierion.*; nested $type clarified; Zulu timestamps in log |
+| 2026-12-15 | 1.3 | Dropped dolphin record and example (corporate-giant ban); example record replaced with a neutral open-hosted dataset; publishing log marks dolphin retracted |

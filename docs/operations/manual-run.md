@@ -16,7 +16,7 @@ How to manually run the producer to validate, preview, and publish records.
 ### Validate Records (offline)
 
 ```bash
-python scripts/matadisco_producer.py --validate --file docs/records/test-dolphin-dataset.json
+python scripts/matadisco_producer.py --validate --file docs/records/test-concept-anatta.json
 python scripts/matadisco_producer.py --validate --dir docs/records/
 ```
 
@@ -29,7 +29,7 @@ Example output:
 ### Dry Run (preview only)
 
 ```bash
-python scripts/matadisco_producer.py --dry-run --file docs/records/test-dolphin-dataset.json
+python scripts/matadisco_producer.py --dry-run --file docs/records/test-concept-anatta.json
 ```
 
 Example output:
@@ -39,7 +39,7 @@ Example output:
 
 {
   "$type": "cx.vmx.matadisco",
-  "resource": "https://huggingface.co/datasets/QuixiAI/dolphin",
+  "resource": "ipfs://bafyreicunstgpwqzev3aqplnsgiyftsgr3jqwpgg2wgqrmthytt4fhsb2m",
   ...
 }
 ```
@@ -47,7 +47,7 @@ Example output:
 ### Publish a Single Record
 
 ```bash
-python scripts/matadisco_producer.py --publish --file docs/records/test-dolphin-dataset.json
+python scripts/matadisco_producer.py --publish --file docs/records/test-concept-anatta.json
 ```
 
 Example output:
@@ -78,13 +78,13 @@ Delays scale linearly between `MATADISCO_MIN_DELAY` and `MATADISCO_MAX_DELAY`.
 source venv/bin/activate
 
 # 2. Validate
-python scripts/matadisco_producer.py --validate --file docs/records/test-dolphin-dataset.json
+python scripts/matadisco_producer.py --validate --file docs/records/test-concept-anatta.json
 
 # 3. Dry run
-python scripts/matadisco_producer.py --dry-run --file docs/records/test-dolphin-dataset.json
+python scripts/matadisco_producer.py --dry-run --file docs/records/test-concept-anatta.json
 
 # 4. Publish for real
-python scripts/matadisco_producer.py --publish --file docs/records/test-dolphin-dataset.json
+python scripts/matadisco_producer.py --publish --file docs/records/test-concept-anatta.json
 ```
 
 ## Troubleshooting
@@ -115,3 +115,4 @@ python scripts/matadisco_producer.py --publish --file docs/records/test-dolphin-
 |------|---------|---------|
 | 2026-08-05 | 1.0 | Initial manual run documentation |
 | 2026-12-15 | 1.1 | Corrected lexicon references; restored code fences; multi-record validation example |
+| 2026-12-15 | 1.2 | Dropped dolphin record (corporate-giant ban); examples now use the anatta concept record |

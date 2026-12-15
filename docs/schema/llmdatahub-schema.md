@@ -24,7 +24,7 @@ All records must include the core fields defined by the Matadisco lexicon:
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| resource | string | Yes | URI pointing to the dataset (Hugging Face, GitHub, or other repository) |
+| resource | string | Yes | URI pointing to the dataset (GitHub, institutional site, or other open repository) |
 | publishedAt | string | Yes | Date the dataset was published (ISO format YYYY-MM-DD) |
 | tags | array | No | Max 20 tags, each 1-200 characters. Must include `project-hierion` plus dataset-specific tags |
 | preview | object | No | Preview link with mimeType and URL for quick reference |
@@ -66,7 +66,7 @@ Records published to Matadisco require two `$type` fields:
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| datasetName | string | Yes | Short name of the dataset (e.g., "dolphin", "ultrachat") |
+| datasetName | string | Yes | Short name of the dataset (e.g., "wikitext", "ultrachat") |
 | organization | string | Yes | Organization that published the original dataset |
 | authors | array | Yes | List of individual authors/creators |
 | license | string | Yes | Open license (MIT, Apache, CC-BY, etc.) |
@@ -99,7 +99,7 @@ Datasets with no license, unclear licensing, or restrictive terms are skipped.
 
 **Recommended tags:**
 
-- Dataset name (e.g., dolphin, ultrachat)
+- Dataset name (e.g., wikitext, ultrachat)
 - Category (e.g., instruction-tuning, pretraining, sft)
 - Domain (e.g., text-generation, conversation)
 
@@ -108,27 +108,27 @@ Datasets with no license, unclear licensing, or restrictive terms are skipped.
 ```json
 {
   "$type": "cx.vmx.matadisco",
-  "resource": "https://huggingface.co/datasets/QuixiAI/dolphin",
+  "resource": "https://example.org/datasets/wikitext",
   "publishedAt": "2023-07-01",
-  "tags": ["project-hierion", "dolphin", "instruction-tuning", "sft", "text-generation"],
+  "tags": ["project-hierion", "wikitext", "language-modeling", "text-generation"],
   "preview": {
     "mimeType": "text/html",
-    "url": "https://huggingface.co/datasets/QuixiAI/dolphin"
+    "url": "https://example.org/datasets/wikitext"
   },
   "project-hierion": {
     "$type": "org.project-hierion.llmdatahub",
-    "datasetName": "dolphin",
-    "organization": "QuixiAI",
-    "authors": ["Eric Hartford"],
-    "license": "MIT",
-    "description": "An attempt to replicate Microsoft's Orca — instruction-following dataset with complex explanation traces.",
-    "source": "https://huggingface.co/datasets/QuixiAI/dolphin",
+    "datasetName": "wikitext",
+    "organization": "Wikimedia Foundation",
+    "authors": ["Wikimedia Foundation"],
+    "license": "CC BY-SA 4.0",
+    "description": "Language modeling dataset derived from Wikipedia articles, curated for long-context training.",
+    "source": "https://example.org/datasets/wikitext",
     "originalRepo": "https://github.com/Zjh-819/LLMDataHub",
-    "size": "~4.5M rows",
+    "size": "~100M tokens",
     "language": "en",
     "format": "jsonl",
-    "attribution": "Original dataset by QuixiAI (Eric Hartford) under MIT License. Sourced from LLMDataHub.",
-    "sourceDate": "2023-07-01 (Hugging Face commit date — closest available published date for this dataset)"
+    "attribution": "Derived from Wikipedia content licensed CC BY-SA 4.0 by the Wikimedia Foundation. Sourced from LLMDataHub.",
+    "sourceDate": "2023-07-01 (dataset publication date — closest available published date for this dataset)"
   }
 }
 ```
@@ -140,3 +140,4 @@ Datasets with no license, unclear licensing, or restrictive terms are skipped.
 | 2026-07-31 | 1.0 | Initial schema definition |
 | 2026-08-05 | 1.1 | Added $type field documentation and corrected example |
 | 2026-12-15 | 1.2 | Restored code fences and tables; corrected org.org typos to org.project-hierion.* |
+| 2026-12-15 | 1.3 | Dropped dolphin example (corporate-platform-hosted dataset); replaced with an open-hosted neutral dataset per the Project Hierion corporate-giant ban |

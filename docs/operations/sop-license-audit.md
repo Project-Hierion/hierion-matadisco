@@ -47,10 +47,10 @@ A dataset is skipped if:
 
 1. Locate the dataset in the LLMDataHub fork
 2. Record the primary source URL:
-   - Hugging Face dataset page
    - GitHub repository
    - Institutional website
    - Original publication
+   - Other open repository hosting
 
 ### Step 2: Search for License Information
 
@@ -98,16 +98,16 @@ Maintain a comprehensive audit log in `docs/audit/license-audit.md`:
 
 | Dataset | License | Status | Notes |
 |---------|---------|--------|-------|
-| dolphin | MIT | ✅ PASS | QuixiAI/Eric Hartford. Verified in README. |
 | ultrachat | MIT | ✅ PASS | Verified in dataset card. |
+| wikitext | CC BY-SA 4.0 | ✅ PASS | Verified in README. |
 | ... | ... | ... | ... |
 
 ## Audit Log
 
 | Date | Dataset | Action | Notes |
 |------|---------|--------|-------|
-| 2026-07-31 | dolphin | ✅ PASS | MIT license verified |
 | 2026-07-31 | ultrachat | ✅ PASS | MIT license verified |
+| 2026-07-31 | wikitext | ✅ PASS | CC BY-SA 4.0 verified |
 ```
 
 ## Verification Checklist
@@ -140,3 +140,4 @@ For each dataset, verify:
 |------|---------|---------|
 | 2026-08-05 | 1.0 | Initial SOP definition |
 | 2026-12-15 | 1.1 | Restored code fences and tables |
+| 2026-12-15 | 1.2 | Dropped dolphin from illustrative examples (corporate-giant ban); audit-illustration rows updated |
