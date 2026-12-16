@@ -22,7 +22,7 @@ A dataset fails the audit if:
 
 | Dataset | License | Status | Notes |
 |---------|---------|--------|-------|
-| dolphin | MIT | ✅ PASS | QuixiAI/Eric Hartford. Clean MIT license. |
+| dolphin | MIT | ❌ RETRACTED 2026-12-15 | QuixiAI/Eric Hartford. License verified at audit time; retracted from publication per the Project Hierion corporate-giant ban (see publishing log). |
 | ultrachat | MIT | ✅ PASS | Clean MIT license. |
 | redpajama | Apache 2.0 | ✅ PASS | Clean open license. |
 | the_pile | MIT | ✅ PASS | EleutherAI. Clean MIT license. |
@@ -40,7 +40,7 @@ The full license audit is being conducted by reviewing each dataset in the LLMDa
 
 | Date | Dataset | Action | Notes |
 |------|---------|--------|-------|
-| 2026-07-31 | dolphin | ✅ PASS | MIT license verified |
+| 2026-07-31 | dolphin | ✅ PASS | MIT license verified (publication RETRACTED 2026-12-15 — corporate-giant ban) |
 | 2026-07-31 | ultrachat | ✅ PASS | MIT license verified |
 | 2026-07-31 | redpajama | ✅ PASS | Apache 2.0 verified |
 | 2026-07-31 | the_pile | ✅ PASS | MIT verified |
@@ -57,3 +57,4 @@ The full license audit is being conducted by reviewing each dataset in the LLMDa
 |------|---------|---------|
 | 2026-07-31 | 1.0 | Initial audit document (starter) |
 | 2026-12-15 | 1.1 | Version history added for uniformity |
+| 2026-12-16 | 1.2 | dolphin rows marked RETRACTED to match the publishing log and the corporate-giant ban (historical audit result preserved, publication status corrected) |

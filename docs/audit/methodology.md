@@ -41,7 +41,7 @@ A dataset is **ineligible** for publication if any of these apply:
 
 ### Step 1: Identify Dataset Source
 
-- Determine the primary source of the dataset (Hugging Face, GitHub, institutional site, etc.)
+- Determine the primary source of the dataset (GitHub, institutional site, or other open repository)
 - Record the source URL in the audit log
 
 ### Step 2: Search for License
@@ -79,7 +79,7 @@ Record the following in the audit log:
 
 | Source | Priority | Reliability |
 |--------|----------|-------------|
-| Official repository (GitHub, Hugging Face, etc.) | 1 | High |
+| Official repository (GitHub or other open hosting) | 1 | High |
 | Dataset card or README | 2 | High |
 | Original publication or paper | 3 | Medium |
 | Author/organization website | 4 | Medium |
@@ -112,3 +112,4 @@ Each dataset entry in `license-audit.md` should follow this format:
 |------|---------|---------|
 | 2026-07-31 | 1.0 | Initial methodology definition |
 | 2026-12-15 | 1.1 | Fixed broken tables (tab-separated to pipe format) |
+| 2026-12-16 | 1.2 | Removed corporate-giant platforms from verification sources per the Project Hierion corporate-giant ban |
