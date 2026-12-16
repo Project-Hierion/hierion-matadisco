@@ -78,7 +78,12 @@ python scripts/matadisco_producer.py --publish --file docs/records/test-concept-
 
 | Date (Zulu) | Record | Type | Status | Notes |
 |--------------|--------|------|--------|-------|
-| 2026-07-31 | dolphin | dataset | Published (RETRACTED 2026-12-15 — corporate-giant ban) | MIT license verified |
+| 2026-07-31 | dolphin | dataset | Published (RETRACTED 2026-12-15 — corporate-giant ban) | MIT license verified. Original record lost with pre-rebuild PDS/DID. |
+| 2026-08-05 | anatta | cadmies concept | Published (superseded — original PDS/DID lost in rebuild) | Phase 73C, did:plc:7dstfcw5vsfpluag7xz7s2h, rkey 3msee3nm6lk2i |
+| 2026-08-05 | interconnectedness | cadmies concept | Published (superseded — original PDS/DID lost in rebuild) | Phase 73C, did:plc:7dstfcw5vsfpluag7xz7s2h, rkey 3msee3vo3jc2i |
+| 2026-12-15T02:34Z | anatta | cadmies concept | Published — LIVE | Republication (Experiment 003). at://did:plc:hi2bqjcjennyfl2hlfrsbcqs/cx.vmx.matadisco/3n4ofyumsc22w. Original publishedAt 2026-07-31 preserved; republication noted in attribution/sourceDate. |
+| 2026-12-15T02:34Z | interconnectedness | cadmies concept | Published (rkey 3n4ofyvcims2w deleted same session — legacy lexicon $type defect, Experiment 004b) | First republication contained upstream legacy $type; record deleted and corrected record republished. |
+| 2026-12-15T03:00Z | interconnectedness | cadmies concept | Published — LIVE (corrected) | at://did:plc:hi2bqjcjennyfl2hlfrsbcqs/cx.vmx.matadisco/3n4ogs573tc2w. Correction documented in Experiment 004b; provenance in record attribution. |
 
 ## Rollback / Mutation Procedure (Provenance Law)
 
@@ -145,3 +150,4 @@ The retracted record is marked in the publishing log with its reason.
 | 2026-12-15 | 1.2 | Lexicon IDs normalized to org.project-hierion.*; nested $type clarified; Zulu timestamps in log |
 | 2026-12-15 | 1.3 | Dropped dolphin record and example (corporate-giant ban); example record replaced with a neutral open-hosted dataset; publishing log marks dolphin retracted |
 | 2026-12-15 | 1.4 | Rollback procedure replaced with the provenance-law mutation flow (--list, --edit, --delete with mandatory --reason and ledger) |
+| 2026-12-16 | 1.5 | Publishing log reconciled with live network truth: Phase 73C baseline rows added, 2026-12-15 republications and the interconnectedness correction logged with rkeys, DIDs, and Zulu timestamps; log now documents every publication, deletion, and retraction |
