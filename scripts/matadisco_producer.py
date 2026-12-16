@@ -15,6 +15,7 @@ import sys
 import json
 import time
 import argparse
+from lexicon_validator import load_lexicons, validate_against_lexicon
 import logging
 from datetime import datetime, timezone
 from pathlib import Path
@@ -91,6 +92,8 @@ COLLECTION = "cx.vmx.matadisco"
 LEXICON_LLMDATAHUB = "org.project-hierion.llmdatahub"
 LEXICON_CADMIES = "org.project-hierion.cadmies"
 LEXICON_MATADISCO = "cx.vmx.matadisco"
+# Lexicon definitions directory (machine validation, vmx #19 feedback)
+LEXICON_DIR = Path(__file__).resolve().parents[1] / "docs" / "lexicon"
 
 
 class MatadiscoProducer:
@@ -143,8 +146,14 @@ class MatadiscoProducer:
             logger.error("❌ Record missing '$type' field")
             return False
 
-        # Basic validation based on Lexicon
+        # Dispatch: top-level type is always the base Matadisco lexicon; custom
+        # sections (cadmies / project-hierion) detected by presence and validated
+        # lexicon-driven against their own Lexicon definitions.
         if record_type == LEXICON_MATADISCO:
+            if "cadmies" in record and isinstance(record["cadmies"], dict):
+                return self._validate_cadmies(record)
+            if "project-hierion" in record and isinstance(record["project-hierion"], dict):
+                return self._validate_llmdatahub(record)
             return self._validate_matadisco(record)
         elif record_type == LEXICON_LLMDATAHUB:
             return self._validate_llmdatahub(record)
@@ -164,56 +173,67 @@ class MatadiscoProducer:
         logger.info("✅ Record validates against cx.vmx.matadisco Lexicon")
         return True
 
+    def _get_lexicons(self):
+        """Load lexicon definitions once, lazily."""
+        if not hasattr(self, "_lexicons") or not self._lexicons:
+            self._lexicons = load_lexicons(LEXICON_DIR)
+        return self._lexicons
+
+    def _validate_section(self, section, lexicon_id, record_label):
+        """Validate a custom record section against its Lexicon definition."""
+        lexicons = self._get_lexicons()
+        if lexicon_id not in lexicons:
+            logger.error("Unknown or unloaded Lexicon: %s", lexicon_id)
+            return False
+        section_type = section.get("$type", lexicon_id)
+        lex = lexicons.get(section_type, lexicons[lexicon_id])
+        if not section.get("$type"):
+            logger.warning("Section %s missing explicit $type; validating against %s",
+                           record_label, lex.id)
+        valid = validate_against_lexicon(section, lex, record_label)
+        if valid:
+            logger.info("✅ %s section validates against %s Lexicon", record_label, lex.id)
+        return valid
+
+
     def _validate_llmdatahub(self, record: Dict[str, Any]) -> bool:
-        """Validate LLMDataHub record."""
+        """Validate LLMDataHub record (lexicon-driven)."""
         required = ["resource", "publishedAt", "project-hierion"]
         for field in required:
             if field not in record:
                 logger.error(f"❌ Missing required field: {field}")
                 return False
-
-        # Validate project-hierion key
-        ph = record.get("project-hierion", {})
-        required_ph = ["datasetName", "organization", "authors", "license", 
-                       "description", "source", "originalRepo", "attribution", "sourceDate"]
-        for field in required_ph:
-            if field not in ph:
-                logger.error(f"❌ Missing required field in project-hierion: {field}")
-                return False
-
-        # Ensure tags don't contain redundant license info
+        ph = record["project-hierion"]
+        if not isinstance(ph, dict):
+            logger.error("❌ 'project-hierion' must be an object")
+            return False
         tags = record.get("tags", [])
         for tag in tags:
             if tag.endswith("-license"):
                 logger.warning(f"⚠️ Redundant license tag found: {tag} (license is in project-hierion.license)")
-
-        logger.info("✅ Record validates against project-hierion.llmdatahub Lexicon")
-        return True
+        ok = self._validate_section(ph, LEXICON_LLMDATAHUB, "project-hierion")
+        if ok:
+            logger.info("✅ Record validates against org.project-hierion.llmdatahub Lexicon")
+        return ok
 
     def _validate_cadmies(self, record: Dict[str, Any]) -> bool:
-        """Validate CADMIES record."""
+        """Validate CADMIES record (lexicon-driven)."""
         required = ["resource", "publishedAt", "cadmies"]
         for field in required:
             if field not in record:
                 logger.error(f"❌ Missing required field: {field}")
                 return False
-
-        # Validate cadmies key
-        c = record.get("cadmies", {})
-        required_c = ["conceptName", "conceptId", "definition", "domains", 
-                      "source", "attribution", "sourceDate"]
-        for field in required_c:
-            if field not in c:
-                logger.error(f"❌ Missing required field in cadmies: {field}")
-                return False
-
-        # Validate resource is ipfs:// CID
+        c = record["cadmies"]
+        if not isinstance(c, dict):
+            logger.error("❌ 'cadmies' must be an object")
+            return False
         resource = record.get("resource", "")
         if not resource.startswith("ipfs://"):
             logger.warning(f"⚠️ Resource does not use ipfs:// URI: {resource}")
-
-        logger.info("✅ Record validates against project-hierion.cadmies Lexicon")
-        return True
+        ok = self._validate_section(c, LEXICON_CADMIES, "cadmies")
+        if ok:
+            logger.info("✅ Record validates against org.project-hierion.cadmies Lexicon")
+        return ok
 
     def publish_record(self, record: Dict[str, Any]) -> bool:
         """Publish a single record to Matadisco."""
