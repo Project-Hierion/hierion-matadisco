@@ -4,11 +4,9 @@ Thank you for your interest in contributing to Project Hierion's Matadisco produ
 
 ## What This Project Does
 
-This repository contains the producer pipeline for publishing:
-- License-audited LLMDataHub dataset metadata to Matadisco
-- CADMIES knowledge graph concepts to Matadisco
+This repository contains the producer pipeline for publishing **CADMIES knowledge-graph concept records** to [Matadisco](https://github.com/vmx/matadisco), a decentralized data discovery network built by the IPFS Foundation on AT Protocol.
 
-Matadisco is a decentralized data discovery network built by the IPFS Foundation on AT Protocol.
+*Scope note (2026-12-16):* following the initial evaluation of the system, the project publishes concept records only; the dataset record type (`org.project-hierion.llmdatahub`) remains in the repository as historical record and a reusable schema pattern, having completed its full production lifecycle.
 
 ## Ways to Contribute
 
@@ -18,91 +16,45 @@ Matadisco is a decentralized data discovery network built by the IPFS Foundation
 - Include relevant logs or error messages
 
 ### Suggest Improvements
-- Schema enhancements
-- Additional dataset coverage
-- Rate limit handling improvements
-- Documentation updates
+- Propose changes by opening an issue describing your suggestion
+- Keep suggestions scoped to one topic per issue
 
 ### Submit Pull Requests
-- Fork the repository
-- Create a feature branch
-- Follow the coding standards below
-- Open a PR with a clear description of changes
+1. Fork the repository and create a feature branch
+2. Make your changes with clear, conventional commit messages
+3. Ensure the full test suite passes: `pytest tests/ -v`
+4. Ensure any new or changed records pass offline validation: `python scripts/matadisco_producer.py --validate --dir docs/records/`
+5. CI runs the same checks on every push and pull request - your PR must pass CI
+6. Add a Version History row to any documentation file you change
+7. Do not rewrite historical (dated) records; supersede them with new records
 
-## Getting Started
+## Development Setup
 
-1. Read the [README](README.md) for project overview
-2. Review the [SOPs](docs/operations/) for publishing workflow
-3. Check the [schema documentation](docs/schema/) for record structure
-4. Set up your environment using [setup.md](docs/operations/setup.md)
-
-## Coding Standards
-
-### Python
-- Use Python 3.10 or higher
-- Follow PEP 8 style guidelines
-- Use type hints where possible
-- Include docstrings for functions and classes
-- Keep functions focused and single-purpose
-
-### JSON/Records
-- Use 2-space indentation
-- Include `$type` field in all records
-- Validate against Lexicon before submitting
-
-### Documentation
-- Use Markdown for all documentation
-- Include file paths in code blocks
-- Reference related documents with links
+```bash
+git clone https://github.com/Project-Hierion/hierion-matadisco.git
+cd hierion-matadisco
+python -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+pip install pytest
+```
 
 ## Testing
 
-Before submitting changes:
-
-1. Validate records against Lexicons:
+Run the full offline test suite:
 
 ```bash
-python scripts/matadisco_producer.py --validate --file docs/records/your-record.json
-```
-
-2. Run a dry-run to preview:
-
-```bash
-python scripts/matadisco_producer.py --dry-run --file docs/records/your-record.json
-```
-
-3. Run the test suite:
-
-```bash
-pip install pytest
 pytest tests/ -v
 ```
 
-CI runs the same suite plus a full-record smoke validation on every push and PR. Keep it green.
+The suite covers record validation (positive and negative cases), lexicon loading, mutation gating, and rate-limit spreading. Continuous integration runs the suite plus full-record smoke validation on every push and PR.
 
-### License Audit Guidelines
+## Documentation Conventions
 
-If adding new datasets:
-
-- Verify explicit open license (MIT, Apache, CC-BY, BSD, GPL)
-- Document in `docs/audit/license-audit.md`
-- Full attribution to original authors
-- No license or restrictive license = skip
-
-## PR Review Process
-
-- All PRs require at least one review
-- Automated validation runs on push
-- Address all review comments
-- Keep PRs focused on a single change
+- Dated files use `YYYY-MM-DD` prefixes
+- Every documentation file ends with a Version History table - add a row when you change a file
+- Experiment logs and audit records are historical and append-only: never rewrite them, supersede them
+- Zulu (UTC) timestamps with both date and time where precision matters
 
 ## Code of Conduct
 
-- Be respectful and inclusive
-- Focus on constructive feedback
-- Assume good faith
-- Help others learn
-
-## Questions?
-
-Open an issue or reach out via the Project Hierion contact methods listed in the README.
+This project follows a [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.md). By participating, you agree to uphold this code.
