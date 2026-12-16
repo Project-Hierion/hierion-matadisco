@@ -1,7 +1,7 @@
 # Hierion-Matadisco System — Technical Report
 
 **Document ID:** HM-TR-001
-**Version:** 1.1 (security-sanitized)
+**Version:** 1.2 (security-sanitized; scope-restated)
 **Date of issue:** 2026-12-16
 **Status:** Issued
 **Audience:** VMX / Matadisco engineering (IPFS Foundation) and technical collaborators
@@ -35,6 +35,8 @@ The report documents the architecture, security posture, data model, operating p
 ## 2. Purpose and scope
 
 **In scope:** the Hierion-Matadisco system as deployed — PDS, producer pipeline, custom Lexicons, provenance ledger, portal, reverse-proxy/security layer, and the published corpus.
+
+**Scope decision (2026-12-16):** going forward, Hierion-Matadisco publishes **CADMIES concept records only**. The LLMDataHub dataset lane was implemented, exercised in production (publication, retraction, and index lifecycle all verified end-to-end), and worked as designed; having served its purpose as a proof of the full record lifecycle, it is retired from publication scope. The `org.project-hierion.llmdatahub` Lexicon and its documentation remain in the repository as historical record and as a reusable pattern; no dataset records will be published henceforth. Earlier sections of this report describe the dataset lane as built and tested because that is the factual record; this decision is forward-looking scoping, not a retraction of that history.
 
 **Out of scope:** the broader Project Hierion knowledge-graph internals (CADMIES corpus generation), and non-Matadisco Project Hierion infrastructure.
 
@@ -341,7 +343,7 @@ Configuration is externalized in a single access-restricted environment file; a 
 |---|---|---|
 | 1 | Relay-side firehose ingestion of self-hosted PDS records not occurring (verified 2026-12-16T02:16Z) | Records fully retrievable from PDS and portal; invisible to firehose-consuming viewers. Candidate remedies (network-level): relay accommodation for self-hosted PDSes, or publication through main-network accounts. Raised upstream as a real-world adoption consideration. |
 | 2 | Bulk corpus publication (636 CADMIES concepts) | Pipeline, validation, rate-limit spreading, and ledger are ready; record-key-as-ID convention documented for idempotent bulk operation. Future work. |
-| 3 | Dataset records: dedicated portal interface | `llmdatahub` type indexed but search currently concept-scoped per original spec; dataset browse UI is a natural extension. |
+| 3 | ~~Dataset records: dedicated portal interface~~ | Superseded by the 2026-12-16 scope decision: no dataset records will be published; the `llmdatahub` type remains recognized by the indexer for historical records only. |
 | 4 | Portal deployment source not yet published to GitHub | Portal runs from its deployment directory; publishing its source (with repo-scoped deploy key) is a planned housekeeping item. |
 | 5 | Test-suite execution requires PYTHONPATH pointing at the deployment's local Python packages (the deployment environment ships no pytest) | Documented quirk; harmless; noted so operators do not re-diagnose. |
 
@@ -359,3 +361,4 @@ Upstream and design references informing this system: the Matadisco network and 
 |------|---------|---------|
 | 2026-12-16 | 1.0 | Initial issue — full-system technical report for VMX/Matadisco handover |
 | 2026-12-16 | 1.1 | Security sanitization: removed deployment paths, hostnames of internal services, version pins, ports, rate-limit thresholds, and credential-surface details; content and structure otherwise unchanged |
+| 2026-12-16 | 1.2 | Scope restatement per project decision: Hierion-Matadisco publishes CADMIES concept records only; dataset lane retired from publication scope (historical record unchanged) |
