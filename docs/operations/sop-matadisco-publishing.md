@@ -143,11 +143,13 @@ The retracted record is marked in the publishing log with its reason.
 
 ## Version History
 
+*(Rows dated before the earliest recoverable commit on this clone (2026-12-15T03:52Z) predate the repo's recoverable commit history; exact times were not recorded and are not fabricated - Zulu datetime law, 2026-12-16T00:58Z.)*
+
 | Date | Version | Changes |
 |------|---------|---------|
 | 2026-08-05 | 1.0 | Initial SOP definition |
 | 2026-08-05 | 1.1 | Added $type field requirements and corrected example |
-| 2026-12-15 | 1.2 | Lexicon IDs normalized to org.project-hierion.*; nested $type clarified; Zulu timestamps in log |
-| 2026-12-15 | 1.3 | Dropped dolphin record and example (corporate-giant ban); example record replaced with a neutral open-hosted dataset; publishing log marks dolphin retracted |
-| 2026-12-15 | 1.4 | Rollback procedure replaced with the provenance-law mutation flow (--list, --edit, --delete with mandatory --reason and ledger) |
-| 2026-12-16 | 1.5 | Publishing log reconciled with live network truth: Phase 73C baseline rows added, 2026-12-15 republications and the interconnectedness correction logged with rkeys, DIDs, and Zulu timestamps; log now documents every publication, deletion, and retraction |
+| 2026-12-15T03:52Z | 1.2 | Lexicon IDs normalized to org.project-hierion.*; nested $type clarified; Zulu timestamps in log |
+| 2026-12-15T20:34Z | 1.3 | Dropped dolphin record and example (corporate-giant ban); example record replaced with a neutral open-hosted dataset; publishing log marks dolphin retracted |
+| 2026-12-15T22:19Z | 1.4 | Rollback procedure replaced with the provenance-law mutation flow (--list, --edit, --delete with mandatory --reason and ledger) |
+| 2026-12-16T00:48Z | 1.5 | Publishing log reconciled with live network truth: Phase 73C baseline rows added, 2026-12-15 republications and the interconnectedness correction logged with rkeys, DIDs, and Zulu timestamps; log now documents every publication, deletion, and retraction |

@@ -53,8 +53,10 @@ The full license audit is being conducted by reviewing each dataset in the LLMDa
 
 ## Version History
 
+*(Rows dated before the earliest recoverable commit on this clone (2026-12-15T03:52Z) predate the repo's recoverable commit history; exact times were not recorded and are not fabricated - Zulu datetime law, 2026-12-16T00:58Z.)*
+
 | Date | Version | Changes |
 |------|---------|---------|
 | 2026-07-31 | 1.0 | Initial audit document (starter) |
-| 2026-12-15 | 1.1 | Version history added for uniformity |
-| 2026-12-16 | 1.2 | dolphin rows marked RETRACTED to match the publishing log and the corporate-giant ban (historical audit result preserved, publication status corrected) |
+| 2026-12-15T20:25Z | 1.1 | Version history added for uniformity |
+| 2026-12-16T00:34Z | 1.2 | dolphin rows marked RETRACTED to match the publishing log and the corporate-giant ban (historical audit result preserved, publication status corrected) |

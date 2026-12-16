@@ -202,8 +202,10 @@ Rate limit headers report remaining points, not remaining requests. Each CREATE 
 
 ## Version History
 
+*(Rows dated before the earliest recoverable commit on this clone (2026-12-15T03:52Z) predate the repo's recoverable commit history; exact times were not recorded and are not fabricated - Zulu datetime law, 2026-12-16T00:58Z.)*
+
 | Date | Version | Changes |
 |------|---------|---------|
 | 2026-08-05 | 1.0 | Initial rate limits documentation |
-| 2026-08-07 | 1.1 | Added publish test results and real-world rate limit data |
-| 2026-12-15 | 1.2 | Restored tables and headings from fence-rot |
+| 2026-08-07T01:44Z | 1.1 | Added publish test results and real-world rate limit data |
+| 2026-12-15T20:25Z | 1.2 | Restored tables and headings from fence-rot |

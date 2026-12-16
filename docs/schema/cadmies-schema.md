@@ -117,8 +117,10 @@ Physics, Philosophy, Biology, Mathematics, Consciousness, Chemistry, Ethics, Com
 
 ## Version History
 
+*(Rows dated before the earliest recoverable commit on this clone (2026-12-15T03:52Z) predate the repo's recoverable commit history; exact times were not recorded and are not fabricated - Zulu datetime law, 2026-12-16T00:58Z.)*
+
 | Date | Version | Changes |
 |------|---------|---------|
 | 2026-07-31 | 1.0 | Initial schema definition |
 | 2026-08-05 | 1.1 | Added $type field documentation and corrected example |
-| 2026-12-15 | 1.2 | Restored code fences and tables; corrected org.org typos to org.project-hierion.* |
+| 2026-12-15T20:25Z | 1.2 | Restored code fences and tables; corrected org.org typos to org.project-hierion.* |

@@ -108,8 +108,10 @@ Each dataset entry in `license-audit.md` should follow this format:
 
 ## Version History
 
+*(Rows dated before the earliest recoverable commit on this clone (2026-12-15T03:52Z) predate the repo's recoverable commit history; exact times were not recorded and are not fabricated - Zulu datetime law, 2026-12-16T00:58Z.)*
+
 | Date | Version | Changes |
 |------|---------|---------|
 | 2026-07-31 | 1.0 | Initial methodology definition |
-| 2026-12-15 | 1.1 | Fixed broken tables (tab-separated to pipe format) |
-| 2026-12-16 | 1.2 | Removed corporate-giant platforms from verification sources per the Project Hierion corporate-giant ban |
+| 2026-12-15T20:25Z | 1.1 | Fixed broken tables (tab-separated to pipe format) |
+| 2026-12-16T00:34Z | 1.2 | Removed corporate-giant platforms from verification sources per the Project Hierion corporate-giant ban |

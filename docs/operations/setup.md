@@ -93,8 +93,10 @@ Expected: a JSON preview of the record. Nothing is sent to the network.
 
 ## Version History
 
+*(Rows dated before the earliest recoverable commit on this clone (2026-12-15T03:52Z) predate the repo's recoverable commit history; exact times were not recorded and are not fabricated - Zulu datetime law, 2026-12-16T00:58Z.)*
+
 | Date | Version | Changes |
 |------|---------|---------|
 | 2026-08-05 | 1.0 | Initial setup documentation |
-| 2026-12-15 | 1.1 | Corrected lexicon references; dependency list aligned with requirements.txt; Zulu timestamps |
-| 2026-12-15 | 1.2 | Dropped dolphin record (corporate-giant ban); examples now use the anatta concept record |
+| 2026-12-15T03:52Z | 1.1 | Corrected lexicon references; dependency list aligned with requirements.txt; Zulu timestamps |
+| 2026-12-15T20:34Z | 1.2 | Dropped dolphin record (corporate-giant ban); examples now use the anatta concept record |
